@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>신정윤 포트폴리오 · Story</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans+KR:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2F4BFF}a:hover{color:#1A2FCC}
+.wrap{max-width:1160px;margin:0 auto;padding-left:32px;padding-right:32px;box-sizing:border-box}
+.tag{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}.note{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12.5px;font-weight:500;line-height:1.45;color:#45474D}
+.panel{background:#FFFFFF;border:1px solid #DEDED5;border-radius:18px;box-shadow:0 1px 0 rgba(23,24,28,.04),0 22px 44px -28px rgba(23,24,28,.28);box-sizing:border-box;overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:12px 20px;border-bottom:1px solid #EBEBE3;background:#FAFAF7;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:14px;font-weight:600;color:#2A2C31}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}.flow>.node{flex:1 1 118px;animation:pop .55s cubic-bezier(.2,.8,.2,1) both}
+.flow>:nth-child(3){animation-delay:.1s}.flow>:nth-child(5){animation-delay:.2s}.flow>:nth-child(7){animation-delay:.3s}.flow>:nth-child(9){animation-delay:.4s}.flow>:nth-child(11){animation-delay:.5s}.flow>:nth-child(13){animation-delay:.6s}
+.node{display:flex;flex-direction:column;gap:5px;padding:12px 14px;border-radius:12px;background:#FFFFFF;border:1.5px solid #CFCFC4;font-size:14px;line-height:1.4;color:#17181C;box-sizing:border-box}
+.node.ai{border-color:#2F4BFF;background:#EEF0FF}.node.hu{border-color:#C2410C;background:#FDF0E6}.node.out{border-color:#17181C;background:#17181C;color:#F5F5F0}.node.old{border-style:dashed;background:transparent;color:#55575E}
+.wire{flex:none;width:26px;height:2px;align-self:center;position:relative;background:repeating-linear-gradient(90deg,#8A8C84 0 6px,transparent 6px 10px);background-size:10px 2px;animation:dash .5s linear infinite}
+.wire::after{content:"";position:absolute;right:-2px;top:-5px;border-left:8px solid #8A8C84;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.seq>.node{animation:pop .55s both,glow 6s ease-in-out 1.2s infinite}.seq>:nth-child(3){animation-delay:.1s,2.2s}.seq>:nth-child(5){animation-delay:.2s,3.2s}.seq>:nth-child(7){animation-delay:.3s,4.2s}.seq>:nth-child(9){animation-delay:.4s,5.2s}.seq>:nth-child(11){animation-delay:.5s,6.2s}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}}@keyframes dash{to{background-position:10px 0}}@keyframes glow{0%,20%,100%{box-shadow:0 0 0 0 rgba(47,75,255,0);transform:none}8%{box-shadow:0 0 0 6px rgba(47,75,255,.28);transform:translateY(-3px)}}@keyframes rise{from{opacity:0;transform:translateY(22px)}}@keyframes blink{50%{opacity:0}}@keyframes ping{to{box-shadow:0 0 0 9px rgba(47,75,255,0)}}
+.rise{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}.caret{display:inline-block;width:.07em;height:.85em;margin-left:.1em;vertical-align:-.06em;animation:blink 1s steps(1) infinite}.live{box-shadow:0 0 0 0 rgba(47,75,255,.55);animation:ping 1.6s ease-out infinite}.reveal{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.port{width:12px;height:12px;border-radius:50%;border:2.5px solid #17181C;background:#F4F4EF;box-sizing:border-box;flex:none}.chip{display:inline-flex;align-items:center;padding:6px 11px;border-radius:8px;border:1px solid #D2D2C8;background:#FFFFFF;font-size:14px;font-weight:500;color:#1F2126;line-height:1.3}
+.h2{font-size:40px;line-height:1.28;font-weight:700;margin:0;letter-spacing:-.03em;color:#17181C}
+.list{margin:0;padding-left:18px;font-size:15px;line-height:1.7;color:#1F2126}.list li{margin-bottom:8px}
+.stat{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:14px;background:#F4F4EF}.stat b{font-size:28px;letter-spacing:-.02em;line-height:1.15}.stat span{font-size:13.5px;font-weight:500;line-height:1.5;color:#3E4047}
+.ev{display:flex;flex-wrap:wrap;gap:4px 16px;padding:14px 0;border-bottom:1px dashed #E2E2D9}.ev>.mono{width:120px;flex:none;font-size:13.5px;font-weight:600;color:#2F4BFF}.ev>span:last-child{flex:1 1 240px;font-size:15px;line-height:1.65;color:#33353B}
+.pick{display:inline-flex;align-items:center;min-height:58px;padding:0 24px;border-radius:14px;font-family:inherit;font-size:22px;font-weight:700;letter-spacing:-.02em;cursor:pointer;transition:transform .2s,box-shadow .2s}.pick:hover,.tab:hover{transform:translateY(-2px);box-shadow:0 12px 24px -14px rgba(23,24,28,.5)}
+.tab{display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:60px;padding:10px 18px;border-radius:12px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;text-align:left;transition:transform .2s,box-shadow .2s}
+.acc{width:100%;display:flex;align-items:center;gap:16px;min-height:66px;padding:0 24px;background:transparent;border:0;font-family:inherit;font-size:18px;font-weight:700;color:#17181C;cursor:pointer;text-align:left}
+@media (max-width:720px){.wrap{padding-left:18px;padding-right:18px}.h2{font-size:29px}.flow{flex-direction:column}.flow>.node{flex:none}.wire{width:2px;height:16px;align-self:flex-start;margin-left:22px;background:#8A8C84;animation:none}.wire::after{display:none}.pick{font-size:18px;min-height:50px;padding:0 16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F4F4EF; color: #17181C; font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all;">
+
+<div style="background: #121317; color: #F5F5F0;">
+<header class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 16px; padding-bottom: 16px;">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; color: #F5F5F0; text-decoration: none; padding: 10px 0;"><span class="port" style="border-color: #F5F5F0; background: #121317;"></span><b style="font-size: 18px;">신정윤</b><span class="mono" style="font-size: 14px; font-weight: 600; color: #B4B6BD;">/ ax engineer</span></a>
+<nav aria-label="주요 메뉴" class="mono" style="display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 15px; font-weight: 600;">
+<a href="#keywords" style="color: #E4E5E9; text-decoration: none; padding: 12px 2px;">keywords</a>
+<a href="#story" style="color: #E4E5E9; text-decoration: none; padding: 12px 2px;">story</a>
+<a href="#projects" style="color: #E4E5E9; text-decoration: none; padding: 12px 2px;">projects</a>
+<a href="#letter" style="color: #E4E5E9; text-decoration: none; padding: 12px 2px;">자기소개서</a>
+<a href="#plan" style="color: #E4E5E9; text-decoration: none; padding: 12px 2px;">첫 달</a>
+<a href="#resume" style="color: #E4E5E9; text-decoration: none; padding: 12px 2px;">resume</a>
+<a href="#contact" style="color: #E4E5E9; text-decoration: none; padding: 12px 2px;">contact</a>
+</nav>
+</header>
+
+<section id="top" class="wrap" style="padding-top: 72px; padding-bottom: 96px;">
+<div class="mono rise" style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 7px 14px; border-radius: 999px; background: #1C1E24; border: 1px solid #2E3038; font-size: 13px; font-weight: 500; color: #DADCE0;"><span class="live" style="width: 8px; height: 8px; border-radius: 50%; background: #6E80FF;"></span>AX Engineer · AI Solution · FDE · Workflow Automation</div>
+<h1 class="rise" style="margin: 30px 0 0; font-size: clamp(38px, 5vw, 68px); line-height: 1.2; letter-spacing: -0.04em; font-weight: 700; animation-delay: 0.12s;">누군가의 불편함을 발견하고,<br><span style="color: #F08A4B;">더 나은 일하는 방식</span>을 만듭니다.<span class="caret" aria-hidden="true" style="background: #8C9BFF;"></span></h1>
+<p class="rise" style="margin: 30px 0 0; font-size: 19px; font-weight: 500; line-height: 1.75; color: #C9CBD1; max-width: 700px; animation-delay: 0.3s;">사람과 업무를 이해하는 시선으로 기술을 설계하고,<br>함께 일하는 사람들의 생산성을 높이고자 합니다.</p>
+<div class="rise" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; animation-delay: 0.42s;">
+<a href="#keywords" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border-radius: 12px; background: #F5F5F0; color: #121317; font-weight: 600; font-size: 16px; text-decoration: none;">어떻게 나누는지 보기 ↓</a>
+<a href="https://github.com/wooya27/Cost_Manager" class="mono" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 20px; border-radius: 12px; border: 1px solid #44464D; color: #F5F5F0; font-size: 15px; text-decoration: none;">대표 프로젝트 · Cost_Manager</a>
+</div>
+<div class="panel" style="margin-top: 64px; border-color: #2E3038;">
+<div class="bar"><span>how_i_work.flow · AI와 사람이 일을 나누는 방식</span><span style="display: flex; flex-wrap: wrap; gap: 6px 16px;"><span style="display: inline-flex; align-items: center; gap: 7px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: #2F4BFF;"></span>AI가 하는 일</span><span style="display: inline-flex; align-items: center; gap: 7px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: #C2410C;"></span>사람이 하는 일</span></span></div>
+<div class="flow seq" style="padding: 24px 20px;">
+<div class="node"><span class="tag" style="color: #55575E;">trigger</span><b>반복 업무 발견</b><span style="font-size: 13px; font-weight: 500; color: #45474D;">현장에서 관찰</span></div>
+<span class="wire" aria-hidden="true"></span>
+<div class="node"><span class="tag" style="color: #55575E;">rule</span><b>명확한 판단</b><span style="font-size: 13px; font-weight: 500; color: #45474D;">규칙으로 처리</span></div>
+<span class="wire" aria-hidden="true"></span>
+<div class="node ai"><span class="tag" style="color: #2F4BFF;">retrieval</span><b>근거 찾기</b><span style="font-size: 13px; font-weight: 500; color: #2E3036;">벡터 검색</span></div>
+<span class="wire" aria-hidden="true"></span>
+<div class="node ai"><span class="tag" style="color: #2F4BFF;">llm</span><b>초안 생성</b><span style="font-size: 13px; font-weight: 500; color: #2E3036;">사람에게 전할 문장</span></div>
+<span class="wire" aria-hidden="true"></span>
+<div class="node hu"><span class="tag" style="color: #C2410C;">human</span><b>최종 판단</b><span style="font-size: 13px; font-weight: 500; color: #2E3036;">승인과 책임</span></div>
+<span class="wire" aria-hidden="true"></span>
+<div class="node out"><span class="tag" style="color: #B4B6BD;">output</span><b>바뀐 업무 흐름</b><span style="font-size: 13px; font-weight: 500; color: #DADCE0;">운영 가능한 구조</span></div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 28px 24px; margin-top: 48px;">
+<div><div style="font-size: 40px; font-weight: 700; letter-spacing: -0.03em;">F1 1.000</div><div style="font-size: 15px; font-weight: 500; line-height: 1.55; color: #D2D4D9; margin-top: 6px;">위험 판정 · Cost_Manager<br><span class="mono" style="font-size: 13px; font-weight: 500; color: #B4B6BD;">사람이 매긴 정답 25건</span></div></div>
+<div><div style="font-size: 40px; font-weight: 700; letter-spacing: -0.03em;">22% → <span style="color: #8C9BFF;">82%</span></div><div style="font-size: 15px; font-weight: 500; line-height: 1.55; color: #D2D4D9; margin-top: 6px;">규정 검색 Hit@3 · Cost_Manager<br><span class="mono" style="font-size: 13px; font-weight: 500; color: #B4B6BD;">질의 50 · 규정 61 동일 조건</span></div></div>
+<div><div style="font-size: 40px; font-weight: 700; letter-spacing: -0.03em;">21 / 21</div><div style="font-size: 15px; font-weight: 500; line-height: 1.55; color: #D2D4D9; margin-top: 6px;">보안 취약 유형 탐지 · Code-Shepherd<br><span class="mono" style="font-size: 13px; font-weight: 500; color: #B4B6BD;">정답 21개 유형 모두 일치</span></div></div>
+<div><div style="font-size: 40px; font-weight: 700; letter-spacing: -0.03em;">42 / 42</div><div style="font-size: 15px; font-weight: 500; line-height: 1.55; color: #D2D4D9; margin-top: 6px;">RAG Hit@3 · Kids_Feedback<br><span class="mono" style="font-size: 13px; font-weight: 500; color: #B4B6BD;">긍정 질문 · 자체 정답셋</span></div></div>
+</div>
+<p class="mono" style="margin: 28px 0 0; font-size: 13px; font-weight: 500; color: #B4B6BD;">// 합성 데이터·자체 정답셋 기준 기술 검증입니다. 실사용 효과와 시간 절감은 아직 재지 않았습니다.</p>
+</section>
+</div>
+
+<section id="keywords" class="wrap" style="padding-top: 80px; padding-bottom: 80px;">
+<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;"><span class="port"></span><span class="tag" style="color: #55575E;">node 01 · keywords</span><span style="flex: 1; height: 1px; background: #DEDED5;"></span></div>
+<h2 class="h2">다섯 개의 키워드로 읽는 신정윤</h2>
+<p style="margin: 14px 0 0; font-size: 17px; color: #3E4047;">궁금한 키워드를 눌러보세요. 말이 아니라 근거가 열립니다.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px;">
+<button class="pick" onClick="{{pick_doubt}}" aria-pressed="{{is_doubt}}" style="background: {{k_doubt.bg}}; color: {{k_doubt.fg}}; border: 1.5px solid {{k_doubt.bd}};">#숫자를의심</button>
+<button class="pick" onClick="{{pick_split}}" aria-pressed="{{is_split}}" style="background: {{k_split.bg}}; color: {{k_split.fg}}; border: 1.5px solid {{k_split.bd}};">#역할분리</button>
+<button class="pick" onClick="{{pick_fail}}" aria-pressed="{{is_fail}}" style="background: {{k_fail.bg}}; color: {{k_fail.fg}}; border: 1.5px solid {{k_fail.bd}};">#실패설계</button>
+<button class="pick" onClick="{{pick_cause}}" aria-pressed="{{is_cause}}" style="background: {{k_cause.bg}}; color: {{k_cause.fg}}; border: 1.5px solid {{k_cause.bd}};">#원인추적</button>
+<button class="pick" onClick="{{pick_observe}}" aria-pressed="{{is_observe}}" style="background: {{k_observe.bg}}; color: {{k_observe.fg}}; border: 1.5px solid {{k_observe.bd}};">#관찰</button>
+</div>
+
+<sc-if value="{{is_doubt}}" hint-placeholder-val="{{ true }}">
+<div class="panel reveal" style="margin-top: 24px;">
+<div class="bar"><span>keyword · doubt_the_number()</span><span>evidence × 3</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 28px 48px; padding: 32px;">
+<div><h3 style="margin: 0; font-size: 30px; line-height: 1.3; letter-spacing: -0.03em;">좋은 숫자일수록<br>먼저 의심합니다</h3><p style="margin: 16px 0 0; font-size: 16px; line-height: 1.8; color: #3E4047;">지표를 올리기 전에, 그 지표를 어떻게 쟀는지부터 확인합니다. 틀린 기준으로 얻은 100%보다 맞는 기준으로 얻은 82%를 택했습니다.</p><div class="stat" style="display: inline-flex; margin-top: 18px; background: #EEF0FF;"><b class="mono">100% → 82%</b><span>규정 검색 정확도를 스스로 정정</span></div></div>
+<div style="display: flex; flex-direction: column;">
+<div class="ev"><span class="mono">cost_manager</span><span>검색 100%는 규정 6개 중 3개를 고르는 쉬운 시험이었음 → 같은 질의를 규정 61개에서 다시 재서 82%로 정정</span></div>
+<div class="ev"><span class="mono">cost_manager</span><span>코드 출력이 정답인 1,000건 대신, 규정 경계값으로 사람이 매긴 25건으로 다시 평가</span></div>
+<div class="ev" style="border-bottom: 0;"><span class="mono">cf_engine</span><span>NDCG +13%가 나왔지만 비교 집단(16.7만 vs 14.7만 명)과 정답 기준이 달라, 성과로 쓰지 않고 같은 사람·같은 정답으로 비교하는 평가를 새로 구현</span></div>
+<a href="#projects" onClick="{{open_cf}}" class="mono" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 14px; font-weight: 600; text-decoration: none;">CF_Engine 평가 재설계 보기 →</a>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{is_split}}" hint-placeholder-val="{{ false }}">
+<div class="panel reveal" style="margin-top: 24px;">
+<div class="bar"><span>keyword · split_roles()</span><span>evidence × 3</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 28px 48px; padding: 32px;">
+<div><h3 style="margin: 0; font-size: 30px; line-height: 1.3; letter-spacing: -0.03em;">AI에게 맡길 일과<br>사람이 할 일을 나눕니다</h3><p style="margin: 16px 0 0; font-size: 16px; line-height: 1.8; color: #3E4047;">판정은 규칙으로, 근거는 검색으로, 문장은 LLM으로, 결정은 사람에게. 사람이 하던 확인·검색·작성은 시스템이 준비하고, 담당자가 검수·결정합니다.</p></div>
+<div style="display: flex; flex-direction: column;">
+<div class="ev"><span class="mono">cost_manager</span><span>판정은 규칙(같은 입력·같은 결과), 문장은 LLM, 승인은 담당자. 대가로 규정 밖 유형은 못 잡고, 검토 단계가 하나 늘어남</span></div>
+<div class="ev"><span class="mono">code_shepherd</span><span>도구가 넓게 잡고, 팀 지식(KMS) 근거로 LLM이 심각도·오탐을 다시 판정해, 사람이 읽을 한국어 수정 안내로 마무리</span></div>
+<div class="ev" style="border-bottom: 0;"><span class="mono">kids_feedback</span><span>AI 초안은 검증을 통과해야 저장되고, 강사가 승인하거나 고쳐야 최종본이 됨</span></div>
+<a href="#projects" onClick="{{open_cost}}" class="mono" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 14px; font-weight: 600; text-decoration: none;">Cost_Manager 열기 →</a>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{is_fail}}" hint-placeholder-val="{{ false }}">
+<div class="panel reveal" style="margin-top: 24px;">
+<div class="bar"><span>keyword · on_failure()</span><span>evidence × 4</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 28px 48px; padding: 32px;">
+<div><h3 style="margin: 0; font-size: 30px; line-height: 1.3; letter-spacing: -0.03em;">잘 될 때보다<br>실패할 때를 먼저 설계합니다</h3><p style="margin: 16px 0 0; font-size: 16px; line-height: 1.8; color: #3E4047;">주요 실패 경로에서 잘못된 성공 응답이 나가지 않도록 막았습니다. AI가 정상일 때만 동작하는 시스템은 현업에서 쓸 수 없다고 생각합니다.</p></div>
+<div style="display: flex; flex-direction: column;">
+<div class="ev"><span class="mono">cost_manager</span><span>입력 오류 → 422 · 근거 없음 → needs_review · LLM 오류 → 템플릿 · DB 실패 → 500, 성공 응답 안 함</span></div>
+<div class="ev"><span class="mono">kids_feedback</span><span>JSON 검증 2회 실패 → 502, DB 신규 행 0건 · 검수 전·거절본 조회 → 409</span></div>
+<div class="ev"><span class="mono">code_shepherd</span><span>KMS·LLM이 실패해도 도구 원본 결과로 계속 진행</span></div>
+<div class="ev" style="border-bottom: 0;"><span class="mono">cf_engine</span><span>저장 중 실패하면 전부 롤백해 반쯤 저장된 상태를 남기지 않음</span></div>
+<a href="#projects" onClick="{{open_kids}}" class="mono" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 14px; font-weight: 600; text-decoration: none;">Kids_Feedback 열기 →</a>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{is_cause}}" hint-placeholder-val="{{ false }}">
+<div class="panel reveal" style="margin-top: 24px;">
+<div class="bar"><span>keyword · trace_cause()</span><span>evidence × 4</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 28px 48px; padding: 32px;">
+<div><h3 style="margin: 0; font-size: 30px; line-height: 1.3; letter-spacing: -0.03em;">에러 메시지 너머의<br>진짜 원인을 찾습니다</h3><p style="margin: 16px 0 0; font-size: 16px; line-height: 1.8; color: #3E4047;">증상을 덮지 않고 원인을 고친 뒤, 고친 효과는 테스트로 확인합니다.</p><div class="mono" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px;"><span class="chip">CI 25 PASS</span><span class="chip">M2 유형 21/21</span><span class="chip">CF 70 PASS</span><span class="chip">Kids 6/6</span></div></div>
+<div style="display: flex; flex-direction: column;">
+<div class="ev"><span class="mono">kids_feedback</span><span>Docker에서만 JSON 모드 400 → SDK 버전 차이로 기본 API가 v1 → api_version="v1beta" 명시, 컨테이너 E2E 완료</span></div>
+<div class="ev"><span class="mono">code_shepherd</span><span>Windows에서 Semgrep 출력 UnicodeDecodeError → UTF-8 명시 후 실제 결과 2건 확인</span></div>
+<div class="ev"><span class="mono">code_shepherd</span><span>del self.users[...] 인가 누락을 놓침 → 속성 접근까지 AST 탐지 확대, 회귀 케이스 추가</span></div>
+<div class="ev" style="border-bottom: 0;"><span class="mono">cost_manager</span><span>위험 2개 중 하나가 사라짐 → risk_type 단일 필드가 원인 → risks[] JSONB로 영수증 누락 19/19 보존</span></div>
+<a href="#projects" onClick="{{open_shepherd}}" class="mono" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 14px; font-weight: 600; text-decoration: none;">Code-Shepherd 열기 →</a>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{is_observe}}" hint-placeholder-val="{{ false }}">
+<div class="panel reveal" style="margin-top: 24px;">
+<div class="bar"><span>keyword · observe()</span><span>evidence × 3</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 28px 48px; padding: 32px;">
+<div><h3 style="margin: 0; font-size: 30px; line-height: 1.3; letter-spacing: -0.03em;">말보다 행동에서<br>필요를 먼저 읽습니다</h3><p style="margin: 16px 0 0; font-size: 16px; line-height: 1.8; color: #3E4047;">불편은 요청보다 먼저 행동에 드러납니다. 현장에서 익힌 이 시선이 지금은 업무 흐름의 병목을 찾는 일로 이어졌습니다.</p><a href="#story" class="mono" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; font-size: 14px; font-weight: 600; text-decoration: none;">이 관찰이 어떻게 프로젝트가 됐는지 →</a></div>
+<div style="display: flex; flex-direction: column;">
+<div class="ev"><span class="mono" style="color: #C2410C;">pc방</span><span>군인 손님이 많은 오전엔 밥이 빨리 떨어지는 패턴을 보고 한 솥을 미리 더 준비</span></div>
+<div class="ev"><span class="mono" style="color: #C2410C;">고깃집</span><span>두리번거리는 손님에겐 집게·가위를 먼저 확인, 아이가 있는 가족에겐 플라스틱 컵</span></div>
+<div class="ev" style="border-bottom: 0;"><span class="mono" style="color: #C2410C;">줄넘기 교실</span><span>2~3개도 어려워하던 아이와 한 개씩 함께 넘어 10개 이상 연속 성공까지</span></div>
+</div>
+</div>
+</div>
+</sc-if>
+</section>
+
+<section id="story" class="wrap" style="padding-top: 72px; padding-bottom: 80px;">
+<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;"><span class="port"></span><span class="tag" style="color: #55575E;">node 02 · story</span><span style="flex: 1; height: 1px; background: #DEDED5;"></span></div>
+<h2 class="h2">현장의 불편에서<br>AI 워크플로까지</h2>
+<div class="flow" style="margin-top: 40px;">
+<div class="node" style="padding: 22px;"><span class="tag" style="color: #C2410C;">chapter 1 · 현장</span><b style="font-size: 18px; line-height: 1.4; margin-top: 6px;">작은 불편을 지나치지 않던 사람</b><span style="font-size: 14px; font-weight: 500; line-height: 1.65; color: #3E4047; margin-top: 4px;">PC방·고깃집·줄넘기 교실에서 사람들의 필요를 행동으로 읽는 법을 배웠습니다.</span></div>
+<span class="wire" aria-hidden="true"></span>
+<div class="node" style="padding: 22px;"><span class="tag" style="color: #2F4BFF;">chapter 2 · 실데이터</span><b style="font-size: 18px; line-height: 1.4; margin-top: 6px;">24만 명의 시청 기록을 다루다</b><span style="font-size: 14px; font-weight: 500; line-height: 1.65; color: #3E4047; margin-top: 4px;">LG헬로비전 부트캠프에서 IPTV 실데이터로 추천 엔진과 이탈 예측을 팀으로 만들었습니다.</span></div>
+<span class="wire" aria-hidden="true"></span>
+<div class="node ai" style="padding: 22px;"><span class="tag" style="color: #2F4BFF;">chapter 3 · 자동화</span><b style="font-size: 18px; line-height: 1.4; margin-top: 6px;">업무 흐름 자체를 바꾸기</b><span style="font-size: 14px; font-weight: 500; line-height: 1.65; color: #2E3036; margin-top: 4px;">코드 보안 검사, 비용 검수, 수업 피드백을 AI와 사람이 나눠 처리하는 구조로 만들었습니다.</span></div>
+<span class="wire" aria-hidden="true"></span>
+<div class="node out" style="padding: 22px;"><span class="tag" style="color: #F08A4B;">chapter 4 · 다음</span><b style="font-size: 18px; line-height: 1.4; margin-top: 6px;">당신 팀의 반복 업무</b><span style="font-size: 14px; font-weight: 500; line-height: 1.65; color: #DADCE0; margin-top: 4px;">현업을 관찰하고, 자동화할 일과 사람이 판단할 일을 나눠 운영까지 이어가겠습니다.</span></div>
+</div>
+</section>
+
+<section id="projects" class="wrap" style="padding-top: 72px; padding-bottom: 80px;">
+<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;"><span class="port"></span><span class="tag" style="color: #55575E;">node 03 · projects</span><span style="flex: 1; height: 1px; background: #DEDED5;"></span></div>
+<h2 class="h2">프로젝트를 직접 실행해보세요</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 16px; font-size: 14px; color: #33353B;">
+<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 12px; height: 12px; border-radius: 3px; background: #2F4BFF;"></span>AI가 하는 일</span>
+<span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 12px; height: 12px; border-radius: 3px; background: #C2410C;"></span>사람이 하는 일</span>
+<span style="display: inline-flex; align-items: center; gap: 8px;"><span class="note">↳</span>실패·예외 경로</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px;">
+<button class="tab" onClick="{{open_cost}}" aria-pressed="{{p_cost}}" style="background: {{t_cost.bg}}; color: {{t_cost.fg}}; border: 1.5px solid {{t_cost.bd}};"><span class="mono" style="font-size: 13px; font-weight: 600; opacity: 0.85;">01 · 개인</span>Cost_Manager</button>
+<button class="tab" onClick="{{open_shepherd}}" aria-pressed="{{p_shepherd}}" style="background: {{t_shepherd.bg}}; color: {{t_shepherd.fg}}; border: 1.5px solid {{t_shepherd.bd}};"><span class="mono" style="font-size: 13px; font-weight: 600; opacity: 0.85;">02 · 6인 팀</span>Code-Shepherd</button>
+<button class="tab" onClick="{{open_kids}}" aria-pressed="{{p_kids}}" style="background: {{t_kids.bg}}; color: {{t_kids.fg}}; border: 1.5px solid {{t_kids.bd}};"><span class="mono" style="font-size: 13px; font-weight: 600; opacity: 0.85;">03 · 개인</span>Kids_Feedback</button>
+<button class="tab" onClick="{{open_cf}}" aria-pressed="{{p_cf}}" style="background: {{t_cf.bg}}; color: {{t_cf.fg}}; border: 1.5px solid {{t_cf.bd}};"><span class="mono" style="font-size: 13px; font-weight: 600; opacity: 0.85;">04 · 5인 팀</span>CF_Engine</button>
+<button class="tab" onClick="{{open_churn}}" aria-pressed="{{p_churn}}" style="background: {{t_churn.bg}}; color: {{t_churn.fg}}; border: 1.5px solid {{t_churn.bd}};"><span class="mono" style="font-size: 13px; font-weight: 600; opacity: 0.85;">05 · 5인 팀</span>OTT 이탈 예측</button>
+</div>
+
+<sc-if value="{{p_cost}}" hint-placeholder-val="{{ true }}">
+<article class="panel reveal" style="margin-top: 20px;">
+<div class="bar"><span>cost_manager.flow · 개인 · 2026.08–현재</span><span>1인 · 기획 · 백엔드 · RAG · 평가</span></div>
+<div style="padding: 32px 32px 34px;">
+<h3 style="margin: 0 0 10px; font-size: 32px; font-weight: 700; letter-spacing: -0.02em;">Cost_Manager</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #3E4047; max-width: 820px;">비용 검수 업무 자동화. 판단은 자동으로, 결정은 사람이. 가상 기업 비용정산 시나리오의 합성 데이터와 가상 규정 61개로 검증했습니다.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 12px; margin-top: 26px;">
+<div class="stat"><b>F1 1.000</b><span>위험 판정 · 사람이 매긴 정답 25건</span></div>
+<div class="stat"><b>22% → 82%</b><span>규정 검색 Hit@3 · 질의 50 · 규정 61</span></div>
+<div class="stat"><b>19 / 19</b><span>영수증 누락 보존 · 58건 재실행 · 소실 0</span></div>
+<div class="stat"><b>25 PASS</b><span>GitHub Actions CI</span></div>
+</div>
+<div class="tag" style="color: #55575E; margin: 30px 0 10px;">as-is · 같은 확인 반복</div>
+<div class="flow">
+<div class="node old"><b style="font-weight: 500;">영수증·한도를 건마다 직접 확인</b></div><span class="wire" aria-hidden="true"></span>
+<div class="node old"><b style="font-weight: 500;">문제가 생기면 규정 직접 검색</b></div><span class="wire" aria-hidden="true"></span>
+<div class="node old"><b style="font-weight: 500;">보완 요청·승인 상태 따로 관리</b></div>
+</div>
+<div class="tag" style="color: #2F4BFF; margin: 22px 0 10px;">to-be · LangGraph 워크플로</div>
+<div class="flow">
+<div class="node"><span class="tag" style="color: #55575E;">input</span><b>Sheets → n8n</b><span class="note">POST /audit · 입력 오류 → 422</span></div><span class="wire" aria-hidden="true"></span>
+<div class="node"><span class="tag" style="color: #55575E;">① audit</span><b>규칙 7종 판정</b><span class="note">위험마다 risks[]</span></div><span class="wire" aria-hidden="true"></span>
+<div class="node ai"><span class="tag" style="color: #2F4BFF;">② retrieve</span><b>pgVector Top-3</b><span class="note">↳ 근거 없음 → needs_review</span></div><span class="wire" aria-hidden="true"></span>
+<div class="node ai"><span class="tag" style="color: #2F4BFF;">③ generate</span><b>Gemini 초안</b><span class="note">↳ LLM 오류 → 템플릿</span></div><span class="wire" aria-hidden="true"></span>
+<div class="node out"><span class="tag" style="color: #B4B6BD;">④ save</span><b>JSONB 저장</b><span class="note" style="color: #B4B6BD;">↳ DB 실패 → 500</span></div><span class="wire" aria-hidden="true"></span>
+<div class="node hu"><span class="tag" style="color: #C2410C;">human</span><b>담당자 승인·반려</b><span class="note" style="color: #8A3A0A;">PATCH 검수 API</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 32px; margin-top: 34px;">
+<div>
+<h4 style="margin: 0 0 12px; font-size: 17px;">설계 선택 · 대가</h4>
+<div style="display: flex; flex-direction: column;">
+<div class="ev"><span class="mono" style="color: #17181C; font-weight: 600;">판정은 규칙</span><span>같은 입력·같은 결과, 설명 가능<br><span class="note">대가 · 규정 밖 유형은 못 잡음</span></span></div>
+<div class="ev"><span class="mono" style="color: #2F4BFF; font-weight: 600;">문장은 LLM</span><span>검색 결과가 없으면 LLM을 부르지 않음<br><span class="note">대가 · 템플릿 대체 경로 필요</span></span></div>
+<div class="ev" style="border-bottom: 0;"><span class="mono" style="color: #C2410C; font-weight: 600;">승인은 사람</span><span>LLM은 초안만, 결정은 담당자<br><span class="note">대가 · 검토 단계가 하나 늘어남</span></span></div>
+</div>
+</div>
+<div>
+<h4 style="margin: 0 0 12px; font-size: 17px;">디버그 로그</h4>
+<div class="mono" style="display: flex; flex-direction: column; gap: 12px; padding: 18px 20px; border-radius: 12px; background: #F4F4EF; font-size: 13.5px; line-height: 1.65; color: #33353B;">
+<div><span style="color: #C2410C; font-weight: 600;">case a</span> 위험 2개면 앞의 것이 사라짐 → risk_type 단일 필드 → risks[]를 JSONB로 저장, 복합 위험 13건 동시 표현</div>
+<div><span style="color: #C2410C; font-weight: 600;">case b</span> n8n If가 대표 위험만 보고 분기 → Code(Expand risks)로 위험 1개 = 시트 1행</div>
+<div><span style="color: #C2410C; font-weight: 600;">case c</span> 검색 100%는 쉬운 시험 → 규정 61개에서 다시 재서 82%로 정정</div>
+<div><span style="color: #55575E; font-weight: 600;">deploy</span> Docker Compose · Render + Supabase · DB 연결(Pooler)·인증 오류 해결</div>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 28px; padding-top: 22px; border-top: 1px solid #EBEBE3; font-size: 14px; line-height: 1.6; color: #33353B;">
+<div style="display: flex; flex-wrap: wrap; gap: 4px 14px;"><span class="mono" style="width: 54px; flex: none; color: #55575E;">limit</span><span style="flex: 1 1 280px;">합성 비용·가상 규정 기준 기술 검증 · 실사용 효과와 시간 절감은 미측정</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 14px;"><span class="mono" style="width: 54px; flex: none; color: #2F4BFF;">next</span><span style="flex: 1 1 280px;">인증·권한(RLS) · 재실행 시 중복 행 방지 · 다건 처리 확장 · 실제 효과 측정</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px;">
+<div style="display: flex; flex-wrap: wrap; gap: 6px;"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Pydantic</span><span class="chip">LangGraph</span><span class="chip">Gemini</span><span class="chip">PostgreSQL · pgVector</span><span class="chip">n8n</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span></div>
+<a href="https://github.com/wooya27/Cost_Manager" class="mono" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; text-decoration: none;">github.com/wooya27/Cost_Manager →</a>
+</div>
+</div>
+</article>
+</sc-if>
+
+<sc-if value="{{p_shepherd}}" hint-placeholder-val="{{ false }}">
+<article class="panel reveal" style="margin-top: 20px;">
+<div class="bar"><span>code_shepherd.flow · 6인 팀 · 2026.06 · 11–12월 보강</span><span>5개 모듈 중 M2 단독 담당</span></div>
+<div style="padding: 32px 32px 34px;">
+<h3 style="margin: 0 0 10px; font-size: 32px; font-weight: 700; letter-spacing: -0.02em;">Code-Shepherd</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #3E4047; max-width: 820px;">팀 코드리뷰 서비스의 코드 보안 검사 자동화(M2). 검토자마다 달랐던 보안 기준을, 같은 입력이면 같은 기준으로 분석하도록 만들었습니다.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 12px; margin-top: 26px;">
+<div class="stat"><b>21 / 21</b><span>탐지 재현율 100% · 정답 21개 유형</span></div>
+<div class="stat"><b>100%</b><span>유형별 정밀도 · 잠정 · 추가 경고 0건</span></div>
+<div class="stat"><b>44 → 34초</b><span>정적·보안 2경로 병렬 실행 · 결과 동일</span></div>
+<div class="stat"><b>4.513초</b><span>평균 자동 분석 · 로컬 케이스당 1회</span></div>
+</div>
+<div class="tag" style="color: #55575E; margin: 30px 0 10px;">team system · 5개 모듈</div>
+<div class="flow">
+<div class="node old"><b style="font-weight: 500;">PR 웹훅</b></div><span class="wire" aria-hidden="true"></span>
+<div class="node old"><b style="font-weight: 500;">M1 의도 분류</b></div><span class="wire" aria-hidden="true"></span>
+<div class="node out"><b>M2 정적·보안 · 내 담당</b></div><span class="wire" aria-hidden="true"></span>
+<div class="node old"><b style="font-weight: 500;">M3 테스트·성능</b></div><span class="wire" aria-hidden="true"></span>
+<div class="node old"><b style="font-weight: 500;">M4 3-way 판정</b></div><span class="wire" aria-hidden="true"></span>
+<div class="node old"><b style="font-weight: 500;">M5 반복 실수</b></div>
+</div>
+<div class="tag" style="color: #2F4BFF; margin: 22px 0 10px;">m2 내부 · 4단계 파이프라인</div>
+<div class="flow">
+<div class="node"><span class="tag" style="color: #55575E;">input</span><b>PR diff · 테스트 파일</b></div><span class="wire" aria-hidden="true"></span>
+<div class="node"><span class="tag" style="color: #55575E;">① tool</span><b>정적 분석 ∥ 보안 스캔</b><span class="note">Pylint·Radon·ESLint / Bandit·Semgrep·AST</span></div><span class="wire" aria-hidden="true"></span>
+<div class="node"><span class="tag" style="color: #55575E;">contract</span><b>공통 출력 계약</b><span class="note">IssueItem → AgentResult</span></div><span class="wire" aria-hidden="true"></span>
+<div class="node ai"><span class="tag" style="color: #2F4BFF;">② rag</span><b>팀 KMS 검색</b><span class="note">↳ 실패해도 원본 결과로 진행</span></div><span class="wire" aria-hidden="true"></span>
+<div class="node ai"><span class="tag" style="color: #2F4BFF;">③ llm</span><b>심각도·오탐 재판정</b><span class="note">↳ 실패해도 원본 결과로 진행</span></div><span class="wire" aria-hidden="true"></span>
+<div class="node hu"><span class="tag" style="color: #C2410C;">④ human</span><b>한국어 수정 안내</b><span class="note" style="color: #8A3A0A;">Cloud SQL 저장 → 개발자가 수정</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 32px; margin-top: 34px;">
+<div>
+<h4 style="margin: 0 0 12px; font-size: 17px;">설계 선택 · 감수한 것</h4>
+<div style="display: flex; flex-direction: column;">
+<div class="ev"><span class="mono" style="color: #17181C; font-weight: 600;">공통 출력 계약</span><span>다른 모듈이 같은 형식으로 받음<br><span class="note">감수 · 필드를 맞추는 비용</span></span></div>
+<div class="ev"><span class="mono" style="color: #17181C; font-weight: 600;">실패해도 진행</span><span>KMS·LLM 실패 시 원본 결과 반환<br><span class="note">감수 · 로컬은 Mock으로 검증</span></span></div>
+<div class="ev" style="border-bottom: 0;"><span class="mono" style="color: #17181C; font-weight: 600;">DB 저장 opt-in</span><span>공유 클라우드 DB 사고 방지<br><span class="note">감수 · 설정이 하나 늘어남</span></span></div>
+</div>
+</div>
+<div>
+<h4 style="margin: 0 0 12px; font-size: 17px;">디버그 로그</h4>
+<div class="mono" style="display: flex; flex-direction: column; gap: 12px; padding: 18px 20px; border-radius: 12px; background: #F4F4EF; font-size: 13.5px; line-height: 1.65; color: #33353B;">
+<div><span style="color: #C2410C; font-weight: 600;">encoding</span> Windows Semgrep 출력 UnicodeDecodeError → UTF-8·errors="replace" 명시 → 실제 결과 2건 확인</div>
+<div><span style="color: #C2410C; font-weight: 600;">duplicate</span> SEC-PT001이 두 경로에서 실행 → security_scan 전용으로 정리 → 혼합 케이스 재실행</div>
+<div><span style="color: #C2410C; font-weight: 600;">coverage</span> users[...]만 확인해 del self.users[...]를 놓침 → 속성 접근까지 AST 탐지 확대 → 회귀 케이스 추가</div>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 28px; padding-top: 22px; border-top: 1px solid #EBEBE3; font-size: 14px; line-height: 1.6; color: #33353B;">
+<div style="display: flex; flex-wrap: wrap; gap: 4px 14px;"><span class="mono" style="width: 54px; flex: none; color: #55575E;">limit</span><span style="flex: 1 1 280px;">정밀도·오탐률은 잠정치 · 라벨 36개(정답 21 · 정상 15) 기준 · M2 단독 1회, 운영 E2E 아님</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 14px;"><span class="mono" style="width: 54px; flex: none; color: #2F4BFF;">next</span><span style="flex: 1 1 280px;">독립 데이터로 반복 측정 · 수동 검토 시간과 비교</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px;"><span class="chip">Pylint</span><span class="chip">Radon</span><span class="chip">ESLint</span><span class="chip">Bandit</span><span class="chip">Semgrep</span><span class="chip">AST</span><span class="chip">Cloud SQL</span><span class="chip">Docker</span></div>
+</div>
+</article>
+</sc-if>
+
+<sc-if value="{{p_kids}}" hint-placeholder-val="{{ false }}">
+<article class="panel reveal" style="margin-top: 20px;">
+<div class="bar"><span>kids_feedback.flow · 개인 · 2026.06–11</span><span>1인 · 기획 · FastAPI/DB · LangGraph/RAG · n8n · 평가</span></div>
+<div style="padding: 32px 32px 34px;">
+<h3 style="margin: 0 0 10px; font-size: 32px; font-weight: 700; letter-spacing: -0.02em;">Kids_Feedback</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #3E4047; max-width: 820px;">학생 맞춤형 AI 피드백. 반복 작성은 AI가 돕고, 강사가 최종 통제하는 사람 중심 AI입니다. 실제 아동 대신 합성 학생 데이터를 썼습니다.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 12px; margin-top: 26px;">
+<div class="stat"><b>42 / 42</b><span>RAG Hit@3 · 긍정 질문 · 자체 정답셋</span></div>
+<div class="stat"><b>5 / 6</b><span>근거 부족 감지 · 부정 질문</span></div>
+<div class="stat"><b>30 / 30</b><span>생성 API 성공 · 유효 입력</span></div>
+<div class="stat"><b>14.55초</b><span>평균 응답 · p95 18.6초</span></div>
+</div>
+<div class="tag" style="color: #55575E; margin: 30px 0 10px;">as-is · 강사 수동 작성</div>
+<div class="flow">
+<div class="node old"><b style="font-weight: 500;">학생·수업 기록을 매번 다시 확인</b></div><span class="wire" aria-hidden="true"></span>
+<div class="node old"><b style="font-weight: 500;">지도 기준을 직접 찾아봄</b></div><span class="wire" aria-hidden="true"></span>
+<div class="node old"><b style="font-weight: 500;">보호자용 문구를 여러 번 고침</b></div>
+</div>
+<div class="tag" style="color: #2F4BFF; margin: 22px 0 10px;">to-be · LangGraph · 최대 2회 시도</div>
+<div class="flow">
+<div class="node"><span class="tag" style="color: #55575E;">input</span><b>n8n Webhook</b><span class="note">동적 수업 ID · 없는 ID → 404</span></div><span class="wire" aria-hidden="true"></span>
+<div class="node ai"><span class="tag" style="color: #2F4BFF;">① retrieve</span><b>최근 5건 + 근거 Top-3</b><span class="note">15문서 · 102청크</span></div><span class="wire" aria-hidden="true"></span>
+<div class="node ai"><span class="tag" style="color: #2F4BFF;">② generate</span><b>Gemini 2.5 Flash</b><span class="note">JSON 3필드</span></div><span class="wire" aria-hidden="true"></span>
+<div class="node"><span class="tag" style="color: #55575E;">③ review</span><b>Pydantic 검증</b><span class="note">↳ 2회 실패 → 502 · 저장 안 함</span></div><span class="wire" aria-hidden="true"></span>
+<div class="node hu"><span class="tag" style="color: #C2410C;">human</span><b>강사 승인·수정·거절</b><span class="note" style="color: #8A3A0A;">pending 저장 후 검수</span></div><span class="wire" aria-hidden="true"></span>
+<div class="node out"><span class="tag" style="color: #B4B6BD;">output</span><b>최종본</b><span class="note" style="color: #B4B6BD;">↳ 검수 전·거절 → 409</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 32px; margin-top: 34px;">
+<div>
+<h4 style="margin: 0 0 12px; font-size: 17px;">같은 활동, 성향별로 다른 근거</h4>
+<p style="margin: 0 0 10px; font-size: 14px; line-height: 1.6; color: #55575E;">활동 "양발 모아 뛰기" · 성향만 다른 합성 학생 3명. 고치기 전엔 누구든 위축형 칭찬법 문서 하나만 받았습니다.</p>
+<div style="display: flex; flex-direction: column;">
+<div class="ev"><span class="mono" style="color: #17181C; font-weight: 600;">위축형</span><span>칭찬법 · 적극성 <span class="note">0.81–0.82</span></span></div>
+<div class="ev"><span class="mono" style="color: #17181C; font-weight: 600;">산만형</span><span>지도법 · 줄넘기 목표 <span class="note">0.78–0.83</span></span></div>
+<div class="ev" style="border-bottom: 0;"><span class="mono" style="color: #17181C; font-weight: 600;">완벽주의형</span><span>지도법 · 줄넘기 목표 <span class="note">0.79–0.84</span></span></div>
+</div>
+</div>
+<div>
+<h4 style="margin: 0 0 12px; font-size: 17px;">디버그 로그</h4>
+<div class="mono" style="display: flex; flex-direction: column; gap: 12px; padding: 18px 20px; border-radius: 12px; background: #F4F4EF; font-size: 13.5px; line-height: 1.65; color: #33353B;">
+<div><span style="color: #C2410C; font-weight: 600;">case 01</span> 1문서/8청크, 한 성향에 편중 → 15문서/102청크 재인덱싱 · 질문 단위 청킹 → 42/42</div>
+<div><span style="color: #C2410C; font-weight: 600;">case 02</span> Docker에서만 JSON 모드 400 → SDK 기본 API가 v1 → api_version="v1beta" 명시 → 컨테이너 E2E 완료</div>
+<div><span style="color: #C2410C; font-weight: 600;">case 03</span> 잘못된 JSON·필드 누락 → Pydantic 검증 + 조건부 재시도 → 최종 실패 시 502, DB 신규 행 0건</div>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 28px; padding-top: 22px; border-top: 1px solid #EBEBE3; font-size: 14px; line-height: 1.6; color: #33353B;">
+<div style="display: flex; flex-wrap: wrap; gap: 4px 14px;"><span class="mono" style="width: 54px; flex: none; color: #55575E;">limit</span><span style="flex: 1 1 280px;">문서·질문을 직접 작성해 과대평가 가능 · 부정 질문 6개 중 1개 통과 · 인증·실제 강사 검수 미검증</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 14px;"><span class="mono" style="width: 54px; flex: none; color: #2F4BFF;">next</span><span style="flex: 1 1 280px;">실제 강사 블라인드 평가 · 수동 대비 작성 시간 측정</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px;">
+<div style="display: flex; flex-wrap: wrap; gap: 6px;"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">LangGraph</span><span class="chip">Gemini 2.5 Flash</span><span class="chip">Pydantic</span><span class="chip">PostgreSQL</span><span class="chip">n8n</span><span class="chip">Docker</span><span class="chip">Streamlit</span></div>
+<a href="https://github.com/wooya27/Kids_Feedback" class="mono" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; text-decoration: none;">github.com/wooya27/Kids_Feedback →</a>
+</div>
+</div>
+</article>
+</sc-if>
+
+<sc-if value="{{p_cf}}" hint-placeholder-val="{{ false }}">
+<article class="panel reveal" style="margin-top: 20px;">
+<div class="bar"><span>cf_engine.flow · 5인 팀 · 2026.03 · 11월 보강</span><span>추천 엔진 담당 · LG헬로비전 IPTV 실데이터</span></div>
+<div style="padding: 32px 32px 34px;">
+<h3 style="margin: 0 0 10px; font-size: 32px; font-weight: 700; letter-spacing: -0.02em;">CF_Engine</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #3E4047; max-width: 820px;">시청 기록 기반 VOD 추천. 시청 기록 정리부터 추천 결과를 서비스 DB에 넣기까지 맡았습니다. VOD의 28%는 포스터·콘텐츠 정보가 없었고, 같은 프로그램 회차가 추천 칸을 채우는 쏠림이 있었습니다.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 12px; margin-top: 26px;">
+<div class="stat"><b>242,702명</b><span>사용자 · 1인당 Top-20 자동 생성</span></div>
+<div class="stat"><b>166,159편</b><span>VOD · 희소행렬 24만 × 16만</span></div>
+<div class="stat"><b>시간순</b><span>Hold-out 평가 개선</span></div>
+<div class="stat"><b>70 PASS</b><span>11월 테스트 · 1 skipped</span></div>
+</div>
+<div class="tag" style="color: #2F4BFF; margin: 30px 0 10px;">pipeline · 학습 → 생성 → 저장</div>
+<div class="flow">
+<div class="node"><span class="tag" style="color: #55575E;">input</span><b>IPTV 시청 기록</b></div><span class="wire" aria-hidden="true"></span>
+<div class="node"><span class="tag" style="color: #55575E;">score</span><b>취향 점수화</b><span class="note">별점 대신 끝까지 본 정도</span></div><span class="wire" aria-hidden="true"></span>
+<div class="node ai"><span class="tag" style="color: #2F4BFF;">model</span><b>ALS 학습</b><span class="note">factors 128 · α 40</span></div><span class="wire" aria-hidden="true"></span>
+<div class="node"><span class="tag" style="color: #55575E;">generate</span><b>1인 Top-20</b><span class="note">↳ 20편 미만 → 인기작 보충</span></div><span class="wire" aria-hidden="true"></span>
+<div class="node out"><span class="tag" style="color: #B4B6BD;">save</span><b>서비스 DB</b><span class="note" style="color: #B4B6BD;">↳ 실패 시 전부 롤백</span></div><span class="wire" aria-hidden="true"></span>
+<div class="node"><span class="tag" style="color: #55575E;">serve</span><b>팀 화면·API</b></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 32px; margin-top: 34px;">
+<div>
+<h4 style="margin: 0 0 12px; font-size: 17px;">지표를 올리기 전에, 평가부터 고쳤습니다</h4>
+<div style="display: flex; flex-direction: column;">
+<div class="ev"><span class="mono" style="color: #17181C; font-weight: 600;">① 발견 3월</span><span>정보 없는 VOD를 빼자 NDCG +13% · HitRate +9% · Coverage +23%</span></div>
+<div class="ev"><span class="mono" style="color: #C2410C; font-weight: 600;">② 점검</span><span>비교한 두 집단이 달랐음(16.7만 vs 14.7만 명). 정답으로 숨긴 '마지막 시청'도 시간순이 아니었음</span></div>
+<div class="ev" style="border-bottom: 0;"><span class="mono" style="color: #2F4BFF; font-weight: 600;">③ 조치 11월</span><span>같은 사람·같은 정답으로 비교하는 평가를 새로 구현. 정답 기준을 '가장 최근에 본 작품'으로 수정</span></div>
+</div>
+</div>
+<div>
+<h4 style="margin: 0 0 12px; font-size: 17px;">운영 대비 · 11월 보강</h4>
+<div class="mono" style="display: flex; flex-direction: column; gap: 12px; padding: 18px 20px; border-radius: 12px; background: #F4F4EF; font-size: 13.5px; line-height: 1.65; color: #33353B;">
+<div><span style="color: #C2410C; font-weight: 600;">if</span> 추천 20편 미만 → 인기작으로 채움 (본 작품·같은 시리즈 제외)</div>
+<div><span style="color: #C2410C; font-weight: 600;">if</span> 저장 중 실패 → 전부 되돌려 반쯤 저장된 상태를 남기지 않음</div>
+<div><span style="color: #C2410C; font-weight: 600;">if</span> 실행 실패 → 자동 재시도 · 단계별 실행 기록</div>
+<div><span style="color: #C2410C; font-weight: 600;">if</span> DB 권한 없음 → 실행을 나눠 같은 결과를 파일로</div>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 28px; padding-top: 22px; border-top: 1px solid #EBEBE3; font-size: 14px; line-height: 1.6; color: #33353B;">
+<div style="display: flex; flex-wrap: wrap; gap: 4px 14px;"><span class="mono" style="width: 54px; flex: none; color: #55575E;">limit</span><span style="flex: 1 1 280px;">품질 필터 실험은 비교 집단이 달라, 같은 조건으로 재측정하기 전엔 성과로 단정하지 않음 · 회차 중복 정리는 팀 기능</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 14px;"><span class="mono" style="width: 54px; flex: none; color: #2F4BFF;">next</span><span style="flex: 1 1 280px;">같은 조건 재측정 · 실제 클릭·시청 지표로 검증</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px;">
+<div style="display: flex; flex-wrap: wrap; gap: 6px;"><span class="chip">Python</span><span class="chip">ALS</span><span class="chip">SciPy</span><span class="chip">PostgreSQL</span><span class="chip">pytest</span></div>
+<a href="https://github.com/wooya27/2teamPJ" class="mono" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; text-decoration: none;">github.com/wooya27/2teamPJ →</a>
+</div>
+</div>
+</article>
+</sc-if>
+
+<sc-if value="{{p_churn}}" hint-placeholder-val="{{ false }}">
+<article class="panel reveal" style="margin-top: 20px;">
+<div class="bar"><span>churn_predict.flow · 5인 팀</span><span>LG헬로비전 부트캠프 팀 프로젝트</span></div>
+<div style="padding: 32px 32px 34px;">
+<h3 style="margin: 0 0 10px; font-size: 32px; font-weight: 700; letter-spacing: -0.02em;">OTT 고객 이탈 예측</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #3E4047; max-width: 820px;">2,200만 행 이상의 시청 기록과 해지 이력을 결합해 이탈 가능성이 높은 고객을 미리 탐지</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 12px; margin-top: 26px;">
+<div class="stat"><b>Recall 88.8%</b><span>이탈 고객을 놓치지 않는 비율</span></div>
+<div class="stat"><b>AUC 0.8915</b><span>해지 예측 모델</span></div>
+<div class="stat"><b>약 6%</b><span>해지 고객 비율 · 불균형 데이터</span></div>
+</div>
+<div class="tag" style="color: #2F4BFF; margin: 30px 0 10px;">분석 파이프라인</div>
+<div class="flow">
+<div class="node"><span class="tag" style="color: #55575E;">input</span><b>시청 기록 2,200만+ 행</b></div><span class="wire" aria-hidden="true"></span>
+<div class="node"><span class="tag" style="color: #55575E;">join</span><b>해지 이력 결합</b></div><span class="wire" aria-hidden="true"></span>
+<div class="node"><span class="tag" style="color: #55575E;">sample</span><b>학습 데이터 균형</b></div><span class="wire" aria-hidden="true"></span>
+<div class="node ai"><span class="tag" style="color: #2F4BFF;">model</span><b>해지 예측 모델</b><span class="note">Recall 기준</span></div><span class="wire" aria-hidden="true"></span>
+<div class="node out"><span class="tag" style="color: #B4B6BD;">business</span><b>연간 손실 방어 환산</b></div>
+</div>
+<ul class="list" style="margin-top: 28px;">
+<li>해지 고객이 전체의 약 6%라, <b>정확도보다 놓치지 않는 것(Recall)</b>을 기준으로 설정</li>
+<li>해지 고객은 모두 유지하고 <b>유지 고객을 샘플링</b>해 학습 데이터를 균형 있게 구성</li>
+<li>모델 결과를 <b>연간 손실 방어 가능성</b>으로 환산해 비즈니스 판단과 연결</li>
+</ul>
+</div>
+</article>
+</sc-if>
+</section>
+
+<section id="letter" class="wrap" style="padding-top: 72px; padding-bottom: 80px;">
+<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;"><span class="port"></span><span class="tag" style="color: #55575E;">node 04 · 자기소개서</span><span style="flex: 1; height: 1px; background: #DEDED5;"></span></div>
+<h2 class="h2">관찰에서 시작해,<br>운영 가능한 구조로 끝냅니다</h2>
+<div class="panel" style="margin-top: 36px;">
+<div style="border-bottom: 1px solid #EBEBE3;">
+<button class="acc" onClick="{{tog1}}" aria-expanded="{{l1}}"><span class="mono" style="font-size: 13px; color: #2F4BFF; width: 28px;">01</span><span style="flex: 1;">성장과정 · 가치관</span><span class="mono" style="font-size: 22px; color: #55575E;">{{ls1}}</span></button>
+<sc-if value="{{l1}}" hint-placeholder-val="{{ true }}"><p class="reveal" style="margin: 0; padding: 0 24px 26px 68px; font-size: 16px; line-height: 1.85; color: #33353B; max-width: 860px;">저는 사람들이 무엇을 필요로 하는지 말보다 행동에서 먼저 읽습니다. 고깃집에서는 손님이 두리번거리면 집게나 가위가 부족한지 먼저 확인했고, 아이가 있는 가족에게는 불판을 멀리 두고 플라스틱 컵을 드렸습니다. 줄넘기 보조강사로 일할 때는 2~3개도 어려워하던 아이와 한 개씩 함께 넘으며 10개 이상 연속으로 넘게 도왔습니다. 고객의 니즈는 요청뿐 아니라 반복되는 행동과 망설임 속에서도 드러난다는 것을 배웠습니다.</p></sc-if>
+</div>
+<div style="border-bottom: 1px solid #EBEBE3;">
+<button class="acc" onClick="{{tog2}}" aria-expanded="{{l2}}"><span class="mono" style="font-size: 13px; color: #2F4BFF; width: 28px;">02</span><span style="flex: 1;">지원동기</span><span class="mono" style="font-size: 22px; color: #55575E;">{{ls2}}</span></button>
+<sc-if value="{{l2}}" hint-placeholder-val="{{ false }}"><p class="reveal" style="margin: 0; padding: 0 24px 26px 68px; font-size: 16px; line-height: 1.85; color: #33353B; max-width: 860px;">현장에서 작은 불편을 발견하고 고치던 습관이 데이터·AI 프로젝트를 거치며 업무 흐름 자체를 바꾸는 일에 대한 관심으로 이어졌습니다. 멋있어 보이는 기술보다 실제로 팀의 시간을 줄이고 고객 경험을 개선하는 기술을 만들고 싶어 AX/DX 직무에 지원합니다.</p></sc-if>
+</div>
+<div style="border-bottom: 1px solid #EBEBE3;">
+<button class="acc" onClick="{{tog3}}" aria-expanded="{{l3}}"><span class="mono" style="font-size: 13px; color: #2F4BFF; width: 28px;">03</span><span style="flex: 1;">직무역량 · 협업</span><span class="mono" style="font-size: 22px; color: #55575E;">{{ls3}}</span></button>
+<sc-if value="{{l3}}" hint-placeholder-val="{{ false }}"><p class="reveal" style="margin: 0; padding: 0 24px 26px 68px; font-size: 16px; line-height: 1.85; color: #33353B; max-width: 860px;">6인 팀 코드리뷰 서비스에서 5개 모듈 중 보안 검사 모듈을 끝까지 맡았습니다. 다른 모듈이 같은 형식으로 결과를 받도록 공통 출력 계약을 설계했고, 로컬에서 되던 코드가 Docker와 팀 공통 환경에서 실패할 때는 경로·의존성·환경변수 차이를 맞추며 브랜치 최신화와 충돌 확인 절차를 정리했습니다. AI 코딩 도구로 빠르게 만들되, 검증은 테스트와 정답셋으로 직접 합니다.</p></sc-if>
+</div>
+<div>
+<button class="acc" onClick="{{tog4}}" aria-expanded="{{l4}}"><span class="mono" style="font-size: 13px; color: #2F4BFF; width: 28px;">04</span><span style="flex: 1;">입사 후 포부</span><span class="mono" style="font-size: 22px; color: #55575E;">{{ls4}}</span></button>
+<sc-if value="{{l4}}" hint-placeholder-val="{{ false }}"><p class="reveal" style="margin: 0; padding: 0 24px 26px 68px; font-size: 16px; line-height: 1.85; color: #33353B; max-width: 860px;">먼저 현업의 반복 업무와 고객 접점의 불편을 관찰하고, 자동화할 영역과 사람이 판단할 영역을 구분하겠습니다. 업무를 작은 단위로 나눠 데이터 수집, API 연동, 모델 적용, 결과 검증까지 이어지는 구조를 만들고, 비용·속도·정확도·운영 안정성을 함께 고려하겠습니다.</p></sc-if>
+</div>
+</div>
+</section>
+
+<section id="plan" class="wrap" style="padding-top: 72px; padding-bottom: 80px;">
+<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;"><span class="port"></span><span class="tag" style="color: #55575E;">node 05 · first 30 days</span><span style="flex: 1; height: 1px; background: #DEDED5;"></span></div>
+<h2 class="h2">입사 후 첫 달 실행 계획</h2>
+<div class="flow" style="margin-top: 36px;">
+<div class="node" style="padding: 26px 24px; gap: 8px;"><span class="mono" style="font-size: 15px; font-weight: 600; color: #2A2C31;">WEEK 1</span><b style="font-size: 22px; line-height: 1.35; letter-spacing: -0.02em;">이해와 적응</b><span style="font-size: 16px; font-weight: 500; line-height: 1.75; color: #1F2126; margin-top: 4px;">팀의 업무 방식과 기존 시스템을 파악하겠습니다. 모르는 것은 스스로 알아본 뒤 질문하고, 배운 내용은 기록하고 직접 적용하겠습니다.</span></div>
+<span class="wire" aria-hidden="true"></span>
+<div class="node ai" style="padding: 26px 24px; gap: 8px;"><span class="mono" style="font-size: 15px; font-weight: 600; color: #2F4BFF;">WEEK 2–3</span><b style="font-size: 22px; line-height: 1.35; letter-spacing: -0.02em;">실행과 책임</b><span style="font-size: 16px; font-weight: 500; line-height: 1.75; color: #1F2126; margin-top: 4px;">업무의 목적과 우선순위를 파악하고, 진행 상황과 어려움을 공유하겠습니다. 피드백을 적극적으로 반영하며 맡은 업무를 끝까지 마무리하겠습니다.</span></div>
+<span class="wire" aria-hidden="true"></span>
+<div class="node hu" style="padding: 26px 24px; gap: 8px;"><span class="mono" style="font-size: 15px; font-weight: 600; color: #C2410C;">WEEK 4</span><b style="font-size: 22px; line-height: 1.35; letter-spacing: -0.02em;">개선과 기여</b><span style="font-size: 16px; font-weight: 500; line-height: 1.75; color: #1F2126; margin-top: 4px;">부족한 부분을 돌아보고 스스로 해결할 수 있는 업무를 늘리겠습니다. 업무 중 발견한 불편함과 개선점을 팀과 공유하겠습니다.</span></div>
+</div>
+</section>
+
+<section id="resume" class="wrap" style="padding-top: 72px; padding-bottom: 96px;">
+<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;"><span class="port"></span><span class="tag" style="color: #55575E;">node 06 · resume</span><span style="flex: 1; height: 1px; background: #DEDED5;"></span></div>
+<h2 class="h2">이력 · 기술</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 16px; margin-top: 36px;">
+<div class="panel">
+<div class="bar"><span>education · certificates</span></div>
+<div style="display: flex; flex-direction: column; padding: 4px 24px 8px;">
+<div style="display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 18px 0; border-bottom: 1px dashed #E2E2D9;"><span class="mono" style="width: 130px; flex: none; font-size: 13.5px; font-weight: 600; color: #3E4047; padding-top: 2px;">2025.12 – 2026.06</span><div style="flex: 1 1 220px;"><b style="font-size: 16px;">LG헬로비전 부트캠프</b><div style="font-size: 14px; font-weight: 500; line-height: 1.6; color: #3E4047; margin-top: 4px;">팀 프로젝트 · 이탈 예측(5인) · VOD 추천(5인) · Code-Shepherd(6인)</div></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 18px 0; border-bottom: 1px dashed #E2E2D9;"><span class="mono" style="width: 130px; flex: none; font-size: 13.5px; font-weight: 600; color: #3E4047; padding-top: 2px;">2026.02</span><div style="flex: 1 1 220px;"><b style="font-size: 16px;">서일대학교</b><div style="font-size: 14px; font-weight: 500; color: #3E4047; margin-top: 4px;">소프트웨어 전공 (3년제)</div></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 18px 0;"><span class="mono" style="width: 130px; flex: none; font-size: 13.5px; font-weight: 600; color: #3E4047; padding-top: 2px;">자격증</span><div style="flex: 1 1 220px;"><b style="font-size: 16px;">운전면허 2종 보통</b></div></div>
+</div>
+</div>
+<div class="panel">
+<div class="bar"><span>field experience</span></div>
+<div style="display: flex; flex-direction: column; padding: 4px 24px 8px;">
+<div style="display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 18px 0; border-bottom: 1px dashed #E2E2D9;"><span class="mono" style="width: 130px; flex: none; font-size: 13.5px; font-weight: 600; color: #3E4047; padding-top: 2px;">아르바이트</span><div style="flex: 1 1 220px;"><b style="font-size: 16px;">PC방 근무</b><div style="font-size: 14px; font-weight: 500; line-height: 1.6; color: #3E4047; margin-top: 4px;">주문 몰림 시간대 패턴을 보고 준비 순서와 업무 흐름을 나눔</div></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 18px 0; border-bottom: 1px dashed #E2E2D9;"><span class="mono" style="width: 130px; flex: none; font-size: 13.5px; font-weight: 600; color: #3E4047; padding-top: 2px;">아르바이트</span><div style="flex: 1 1 220px;"><b style="font-size: 16px;">고깃집 홀 근무</b><div style="font-size: 14px; font-weight: 500; line-height: 1.6; color: #3E4047; margin-top: 4px;">손님 행동에서 필요를 읽고, 단체 손님 요청을 미리 준비</div></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 18px 0;"><span class="mono" style="width: 130px; flex: none; font-size: 13.5px; font-weight: 600; color: #3E4047; padding-top: 2px;">아르바이트</span><div style="flex: 1 1 220px;"><b style="font-size: 16px;">줄넘기 보조강사</b><div style="font-size: 14px; font-weight: 500; line-height: 1.6; color: #3E4047; margin-top: 4px;">아이들이 자주 찾는 물품을 미리 갖추고, 작은 성공을 함께 쌓음</div></div></div>
+</div>
+</div>
+</div>
+<div class="panel" style="margin-top: 16px;">
+<div class="bar"><span>stack · 깊게 다룸 / 사용해 봄</span><span>AI 코딩 도구로 만들고, 검증은 직접</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 24px 40px; padding: 24px 24px 28px;">
+<div>
+<div class="tag" style="color: #2F4BFF; margin-bottom: 6px;">깊게 다룸 · 근거는 Cost_Manager</div>
+<div class="ev"><span class="mono" style="color: #17181C; font-weight: 600;">Python · FastAPI</span><span>검수·검토 API, Pydantic 입력 검증, 실패별 상태 코드(422 · 500) 설계</span></div>
+<div class="ev"><span class="mono" style="color: #17181C; font-weight: 600;">PostgreSQL</span><span>결과·검수 상태 저장(JSONB), pgVector로 규정 61개 벡터 검색</span></div>
+<div class="ev" style="border-bottom: 0;"><span class="mono" style="color: #17181C; font-weight: 600;">LLM · LangGraph</span><span>Gemini 초안·임베딩, 조건 분기와 템플릿 대체 경로, Hit@K 평가</span></div>
+</div>
+<div>
+<div class="tag" style="color: #55575E; margin-bottom: 14px;">사용해 봄 · 프로젝트에 붙여 쓴 기술</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px;"><span class="chip">Docker Compose</span><span class="chip">GitHub Actions</span><span class="chip">pytest</span><span class="chip">n8n</span><span class="chip">Pandas</span><span class="chip">Streamlit</span><span class="chip">Claude Code</span><span class="chip">Polars</span><span class="chip">DuckDB</span><span class="chip">LightGBM</span></div>
+<div class="tag" style="color: #55575E; margin: 24px 0 12px;">테스트로 확인</div>
+<div class="mono" style="display: flex; flex-wrap: wrap; gap: 8px;"><span class="chip" style="background: #EEF0FF; border-color: #C9D0FF; color: #1A2FCC;">CI 25 PASS</span><span class="chip" style="background: #EEF0FF; border-color: #C9D0FF; color: #1A2FCC;">M2 유형 21/21</span><span class="chip" style="background: #EEF0FF; border-color: #C9D0FF; color: #1A2FCC;">CF 70 PASS</span><span class="chip" style="background: #EEF0FF; border-color: #C9D0FF; color: #1A2FCC;">Kids 6/6</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact" style="background: #121317; color: #F5F5F0; padding-top: 96px; padding-bottom: 40px;">
+<div class="wrap">
+<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;"><span style="width: 12px; height: 12px; border-radius: 50%; border: 2.5px solid #F08A4B; box-sizing: border-box;"></span><span class="tag" style="color: #B4B6BD;">output · chapter 4</span><span style="flex: 1; height: 1px; background: #33353B;"></span></div>
+<h2 style="margin: 0; font-size: clamp(30px, 4vw, 52px); line-height: 1.3; letter-spacing: -0.035em; font-weight: 700;">알려준 것은 제 것으로 만들고,<br>맡겨준 일은 <span style="color: #F08A4B;">다음 사람이 편하도록</span><br>마무리하겠습니다.</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px;">
+<a href="mailto:jeongyun15@naver.com" class="mono" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; border-radius: 12px; background: #F5F5F0; color: #121317; font-weight: 600; font-size: 15px; text-decoration: none;">jeongyun15@naver.com</a>
+<a href="tel:010-3338-3483" class="mono" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 20px; border-radius: 12px; border: 1px solid #55575E; color: #F5F5F0; font-size: 15px; text-decoration: none;">010-3338-3483</a>
+<a href="https://github.com/wooya27" class="mono" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 20px; border-radius: 12px; border: 1px solid #55575E; color: #F5F5F0; font-size: 15px; text-decoration: none;">github.com/wooya27</a>
+</div>
+<div class="mono" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 96px; padding-top: 22px; border-top: 1px solid #33353B; font-size: 14px; font-weight: 500; color: #C2C4CA;"><span>© 2026 신정윤</span><span>run #001 · status: waiting for your team</span></div>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6800}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const kw = s.kw || 'doubt';
+const proj = s.proj || 'cost';
+const letter = s.letter === undefined ? 1 : s.letter;
+const on = (a) => ({ bg: a ? '#17181C' : '#FFFFFF', fg: a ? '#F5F5F0' : '#17181C', bd: a ? '#17181C' : '#CFCFC4' });
+const v = {};
+['doubt', 'split', 'fail', 'cause', 'observe'].forEach((k) => {
+v['k_' + k] = on(kw === k);
+v['is_' + k] = kw === k;
+v['pick_' + k] = () => this.setState({ kw: k });
+});
+['cost', 'shepherd', 'kids', 'cf', 'churn'].forEach((p) => {
+v['t_' + p] = on(proj === p);
+v['p_' + p] = proj === p;
+v['open_' + p] = () => this.setState({ proj: p });
+});
+[1, 2, 3, 4].forEach((n) => {
+v['l' + n] = letter === n;
+v['ls' + n] = letter === n ? '−' : '+';
+v['tog' + n] = () => this.setState({ letter: letter === n ? 0 : n });
+});
+return v;
+}
+}
+</script>
+</body>
+</html>
