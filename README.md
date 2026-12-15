@@ -9,7 +9,18 @@ Anything left out is listed below.
 - `Main.dc.html`
 - `Workflow.dc.html`
 - `canvas.json` — the canvas: its pages, where each artboard sits, its notes and shapes
+- `assets/` — files uploaded to the design (images, fonts, media)
 - `_runtime/` — what runs the pages in a browser; not part of the design
+
+## Uploaded files
+
+Images, fonts and media uploaded to the design are written once each under
+`assets/` — 21 in this export — and the exported files refer to them there. A
+reference a script puts together while the page runs (for example
+`"/_blob/" + id`) is not rewritten and does not load from this folder.
+
+A page in a subfolder may not show an upload that reaches it through a script, a data
+file or an imported component, because those files link to `assets/` from a different folder.
 
 ## Viewing
 
